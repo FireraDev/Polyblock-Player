@@ -1,0 +1,9 @@
+Polyblock Player (13+ preview)
+
+Setup installs the player for your Windows user and registers polyblock:// links. Remove it in Windows Settings under Installed apps. Setup does not sign you in or send gameplay data.
+
+When you choose Play, the player sends the one-use launch ticket to play.polyblock-games.workers.dev. Cloudflare processes your IP address and connection details. Solo games download the published map. In online matches, movement, avatar, name, chat and match state are exchanged with the service and visible to the other player. Do not share private information. Close the player to disconnect.
+
+Preferences are saved locally in local.ini. Diagnostics invoked with --portal-check may save local screenshots and logs.
+
+Read the preview privacy policy at https://play.polyblock-games.workers.dev/privacy

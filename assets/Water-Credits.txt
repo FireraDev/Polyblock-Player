@@ -1,0 +1,5 @@
+Splash and paddle sounds adapted from AGFX (2006), CC BY 3.0
+https://freesound.org/people/AGFX/packs/1253/
+https://creativecommons.org/licenses/by/3.0/
+Source recordings via https://github.com/luanti-org/minetest_game/tree/master/mods/default/sounds
+default_water_footstep.1.ogg, .2.ogg and .3.ogg. Trimmed, filtered, resampled, faded and adjusted in level for Polyblock.

@@ -1,0 +1,31 @@
+name: Player build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unsigned:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build player and installer
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'C:/Program Files (x86)/Inno Setup 6/ISCC.exe')) {
+            choco install innosetup --yes --no-progress --version=6.4.3
+            if ($LASTEXITCODE) { throw 'Inno Setup installation failed' }
+          }
+          ./build.ps1
+          ./test.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-player
+          path: |
+            out/PolyblockPlayer.zip
+            out/PolyblockSetup.exe
+          if-no-files-found: error

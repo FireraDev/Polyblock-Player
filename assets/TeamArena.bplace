@@ -1,0 +1,1288 @@
+{
+  "Attachments": [],
+  "Connections": [],
+  "Detectors": [],
+  "Sounds": [],
+  "Effects": [],
+  "Terrain": null,
+  "Version": 2,
+  "Folders": [],
+  "Scripts": [
+    {
+      "ServerOnly": false,
+      "Source": "local player = game.Players.LocalPlayer\nlocal red = Instance.new(\"Team\", game.Teams)\nred.Name = \"Red\"\nred.TeamColor = Color3.fromRGB(174, 41, 53)\nlocal blue = Instance.new(\"Team\", game.Teams)\nblue.Name = \"Blue\"\nblue.TeamColor = Color3.fromRGB(41, 108, 161)\nplayer.Team = if player.UserId % 2 == 1 then red else blue\nlocal stats = Instance.new(\"Folder\", player)\nstats.Name = \"leaderstats\"\nlocal kos = Instance.new(\"IntValue\", stats)\nkos.Name = \"KOs\" -- Award from your combat script.\nlocal outs = Instance.new(\"IntValue\", stats)\nouts.Name = \"WOs\"\nplayer.Character.Humanoid.Died:Connect(function()\n    outs.Value += 1\nend)",
+      "Enabled": true,
+      "Id": "77a24920-66a3-49b7-be31-ca2e8b3d1e39",
+      "Owner": "00000000-0000-0000-0000-000000000001",
+      "Name": "Leaderboard"
+    }
+  ],
+  "Prompts": [],
+  "Tools": [
+    {
+      "Sword": true,
+      "Enabled": true,
+      "ManualActivationOnly": false,
+      "RequiresHandle": true,
+      "ToolTip": "Click to slash. 25 damage per hit.",
+      "RGB": 14019062,
+      "HandleSize": {
+        "X": 0.34,
+        "Y": 4,
+        "Z": 0.18
+      },
+      "Id": "bb9ad6c4-88dc-4b8a-973c-34bbff0b6432",
+      "Owner": "00000000-0000-0000-0000-000000000002",
+      "Name": "Sword"
+    }
+  ],
+  "Parts": [
+    {
+      "Shape": "Block",
+      "Material": "Planks",
+      "RGB": 12289351,
+      "Position": {
+        "X": 0,
+        "Y": 1.5,
+        "Z": 5
+      },
+      "Size": {
+        "X": 3,
+        "Y": 3,
+        "Z": 3
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": false,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "37c36a59-16c7-48f0-b6ed-1d36ff122070",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "SupplyCrate"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Grass",
+      "RGB": 9939848,
+      "Position": {
+        "X": 0,
+        "Y": -1,
+        "Z": 0
+      },
+      "Size": {
+        "X": 100,
+        "Y": 2,
+        "Z": 72
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": true,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "166afe73-69f9-4a4d-8db4-f550944a3d97",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Courtyard"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Studs",
+      "RGB": 12039855,
+      "Position": {
+        "X": 0,
+        "Y": 0.04,
+        "Z": 0
+      },
+      "Size": {
+        "X": 74,
+        "Y": 0.08,
+        "Z": 13
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "5def48ce-132b-4553-a80a-78cdcf6f49a0",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Crossing"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Studs",
+      "RGB": 12858944,
+      "Position": {
+        "X": -30,
+        "Y": 0.25,
+        "Z": 0
+      },
+      "Size": {
+        "X": 9,
+        "Y": 0.5,
+        "Z": 9
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 90,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": true,
+      "SpawnTeam": "Red",
+      "Id": "1958d146-9fb7-480c-8363-7593e8d3f84e",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "RedSpawn"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": -49,
+        "Y": 6,
+        "Z": 0
+      },
+      "Size": {
+        "X": 2,
+        "Y": 12,
+        "Z": 72
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "f76cd6da-a75b-4d3d-b6f5-a6daa86f493b",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "RedWall"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -49,
+        "Y": 12,
+        "Z": 0
+      },
+      "Size": {
+        "X": 2.5,
+        "Y": 0.8,
+        "Z": 72
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "3f076a79-6e08-42d0-b3bd-24ff8497682f",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "RedCoping"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": 0,
+        "Y": 4,
+        "Z": -35
+      },
+      "Size": {
+        "X": 97,
+        "Y": 8,
+        "Z": 2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "ce1e4efd-5695-48ed-a1af-715ad8cead16",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Side wall"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 0,
+        "Y": 8,
+        "Z": -35
+      },
+      "Size": {
+        "X": 97,
+        "Y": 0.6,
+        "Z": 2.4
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "00af3b7e-a35b-4144-afc6-ac89aa71f7b1",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cap"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": -35,
+        "Y": 6,
+        "Z": -12
+      },
+      "Size": {
+        "X": 7,
+        "Y": 12,
+        "Z": 7
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "f2131cb7-a53d-4285-bb60-195249e0ad1b",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Tower"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -35,
+        "Y": 12,
+        "Z": -12
+      },
+      "Size": {
+        "X": 8,
+        "Y": 1,
+        "Z": 8
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "e171d85d-e35f-48fd-9424-b86416c9cf30",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Parapet"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": -20,
+        "Y": 3,
+        "Z": -11
+      },
+      "Size": {
+        "X": 3,
+        "Y": 6,
+        "Z": 10
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "14df9370-6b5a-4951-8cc0-86c540245b1a",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Gate"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -20,
+        "Y": 6,
+        "Z": -11
+      },
+      "Size": {
+        "X": 3.2,
+        "Y": 0.6,
+        "Z": 10.2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "92a6aea5-5faf-4439-a018-8e785b905646",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Stripe"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Planks",
+      "RGB": 11368524,
+      "Position": {
+        "X": -8,
+        "Y": 2,
+        "Z": -21
+      },
+      "Size": {
+        "X": 8,
+        "Y": 4,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "96658b82-88ec-4c68-8316-be2007ca5f75",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cover"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": -30,
+        "Y": 0.12,
+        "Z": -5
+      },
+      "Size": {
+        "X": 11,
+        "Y": 0.24,
+        "Z": 1
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "776ae256-f599-4bb7-b051-768a11321ab3",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Marker"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": -35,
+        "Y": 6,
+        "Z": 12
+      },
+      "Size": {
+        "X": 7,
+        "Y": 12,
+        "Z": 7
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "f769a55d-3498-4650-a967-5890c746e03f",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Tower"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -35,
+        "Y": 12,
+        "Z": 12
+      },
+      "Size": {
+        "X": 8,
+        "Y": 1,
+        "Z": 8
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "95276f0d-5b74-49a9-943d-ffbc44716f86",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Parapet"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": -20,
+        "Y": 3,
+        "Z": 11
+      },
+      "Size": {
+        "X": 3,
+        "Y": 6,
+        "Z": 10
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "d78b82a3-682f-48d7-9030-a5f8621b0e8d",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Gate"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -20,
+        "Y": 6,
+        "Z": 11
+      },
+      "Size": {
+        "X": 3.2,
+        "Y": 0.6,
+        "Z": 10.2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "31841a35-dc94-4416-a6d2-3743d4fec134",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Stripe"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Planks",
+      "RGB": 11368524,
+      "Position": {
+        "X": -8,
+        "Y": 2,
+        "Z": 21
+      },
+      "Size": {
+        "X": 8,
+        "Y": 4,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "775d66b2-768e-4f5e-ad7f-a14ebd672359",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cover"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": -30,
+        "Y": 0.12,
+        "Z": 5
+      },
+      "Size": {
+        "X": 11,
+        "Y": 0.24,
+        "Z": 1
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "85ede094-9f2f-49e5-a425-bfa24c0b87fe",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Marker"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 12858944,
+      "Position": {
+        "X": -35,
+        "Y": 12,
+        "Z": 0
+      },
+      "Size": {
+        "X": 4,
+        "Y": 2,
+        "Z": 18
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "dc58be12-770b-438e-8896-9cf6c4b81b5f",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Arch"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 0,
+        "Y": 5,
+        "Z": -10
+      },
+      "Size": {
+        "X": 5,
+        "Y": 10,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "d39fdce5-1d94-4bf7-b9bb-dcd09aba71c5",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Pillar"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": 0,
+        "Y": 10,
+        "Z": -10
+      },
+      "Size": {
+        "X": 6,
+        "Y": 0.8,
+        "Z": 6
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "6bce63d8-e824-473d-96ed-5d9727142fa4",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Pillar cap"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Studs",
+      "RGB": 2324412,
+      "Position": {
+        "X": 30,
+        "Y": 0.25,
+        "Z": 0
+      },
+      "Size": {
+        "X": 9,
+        "Y": 0.5,
+        "Z": 9
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": -90,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": true,
+      "SpawnTeam": "Blue",
+      "Id": "ee7c6f3d-9f0f-4427-9c01-32b78bd7099f",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "BlueSpawn"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": 49,
+        "Y": 6,
+        "Z": 0
+      },
+      "Size": {
+        "X": 2,
+        "Y": 12,
+        "Z": 72
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "0288ec0e-3eff-4edd-93ef-9a5eee4a8b88",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "BlueWall"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 49,
+        "Y": 12,
+        "Z": 0
+      },
+      "Size": {
+        "X": 2.5,
+        "Y": 0.8,
+        "Z": 72
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "e0970227-537d-4785-82fc-1cc08b97d398",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "BlueCoping"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": 0,
+        "Y": 4,
+        "Z": 35
+      },
+      "Size": {
+        "X": 97,
+        "Y": 8,
+        "Z": 2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "cffb1c23-bf1e-4035-943d-7149605615e9",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Side wall"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 0,
+        "Y": 8,
+        "Z": 35
+      },
+      "Size": {
+        "X": 97,
+        "Y": 0.6,
+        "Z": 2.4
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "a6b7a041-b20c-43cd-9c30-4a1cda57ffcd",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cap"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": 35,
+        "Y": 6,
+        "Z": -12
+      },
+      "Size": {
+        "X": 7,
+        "Y": 12,
+        "Z": 7
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "4940e6a7-3764-48e2-876d-ca7106ed2e75",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Tower"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 35,
+        "Y": 12,
+        "Z": -12
+      },
+      "Size": {
+        "X": 8,
+        "Y": 1,
+        "Z": 8
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "d39c1599-fd01-42ac-a0b2-cc74fd20ca4e",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Parapet"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": 20,
+        "Y": 3,
+        "Z": -11
+      },
+      "Size": {
+        "X": 3,
+        "Y": 6,
+        "Z": 10
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "7ecae1e8-7606-469c-a670-6c8d5ab09275",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Gate"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 20,
+        "Y": 6,
+        "Z": -11
+      },
+      "Size": {
+        "X": 3.2,
+        "Y": 0.6,
+        "Z": 10.2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "0bc645e5-437c-4fe0-9399-ed8f1a82b37d",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Stripe"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Planks",
+      "RGB": 11368524,
+      "Position": {
+        "X": 8,
+        "Y": 2,
+        "Z": -21
+      },
+      "Size": {
+        "X": 8,
+        "Y": 4,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "41cc6060-ca6a-4b98-8abf-759963cca76a",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cover"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 30,
+        "Y": 0.12,
+        "Z": -5
+      },
+      "Size": {
+        "X": 11,
+        "Y": 0.24,
+        "Z": 1
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "987d1eee-e682-443a-8730-d766732deced",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Marker"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Brick",
+      "RGB": 10725806,
+      "Position": {
+        "X": 35,
+        "Y": 6,
+        "Z": 12
+      },
+      "Size": {
+        "X": 7,
+        "Y": 12,
+        "Z": 7
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "5fb3f21b-5506-4234-86c1-fad9e1e3d5b9",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Tower"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 35,
+        "Y": 12,
+        "Z": 12
+      },
+      "Size": {
+        "X": 8,
+        "Y": 1,
+        "Z": 8
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "479b8b73-ed84-4b8f-b474-7cf504238c06",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Parapet"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": 20,
+        "Y": 3,
+        "Z": 11
+      },
+      "Size": {
+        "X": 3,
+        "Y": 6,
+        "Z": 10
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "35872ae4-fd4a-4d71-a915-4ec0ae1c5432",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Gate"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 20,
+        "Y": 6,
+        "Z": 11
+      },
+      "Size": {
+        "X": 3.2,
+        "Y": 0.6,
+        "Z": 10.2
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "5b029bc5-8efa-4ea5-9e9c-fa9ccc6f2b65",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Stripe"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Planks",
+      "RGB": 11368524,
+      "Position": {
+        "X": 8,
+        "Y": 2,
+        "Z": 21
+      },
+      "Size": {
+        "X": 8,
+        "Y": 4,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "95a638b6-3388-4cb5-8404-3fd654dd7572",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Cover"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 30,
+        "Y": 0.12,
+        "Z": 5
+      },
+      "Size": {
+        "X": 11,
+        "Y": 0.24,
+        "Z": 1
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "975cd568-ffcb-4946-8853-3312632f0437",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Marker"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 2324412,
+      "Position": {
+        "X": 35,
+        "Y": 12,
+        "Z": 0
+      },
+      "Size": {
+        "X": 4,
+        "Y": 2,
+        "Z": 18
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "fc673d36-de33-44c9-ae68-6946978289a5",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Arch"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 4542813,
+      "Position": {
+        "X": 0,
+        "Y": 5,
+        "Z": 10
+      },
+      "Size": {
+        "X": 5,
+        "Y": 10,
+        "Z": 5
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "bd6eae56-9646-4082-8fba-384e97867ea2",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Pillar"
+    },
+    {
+      "Shape": "Block",
+      "Material": "Concrete",
+      "RGB": 10725806,
+      "Position": {
+        "X": 0,
+        "Y": 10,
+        "Z": 10
+      },
+      "Size": {
+        "X": 6,
+        "Y": 0.8,
+        "Z": 6
+      },
+      "Orientation": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Joint": "None",
+      "Locked": false,
+      "Anchored": true,
+      "CanCollide": true,
+      "SpawnLocation": false,
+      "SpawnTeam": "",
+      "Id": "d2f678f2-4579-410b-9057-3b226c76dc56",
+      "Owner": "00000000-0000-0000-0000-000000000000",
+      "Name": "Pillar cap"
+    }
+  ]
+}
